@@ -1,0 +1,10 @@
+data,teste,cenario,variavel,resultado,unidade,origem,observacao
+2026-10-02,T02,enchimento manual,LT-101,9.8,escala 0-10,captura de tela,leitura pontual aproximada 98 porcento
+2026-10-02,T03,descarga manual,LT-101,diminuiu,qualitativo,relato da operadora,nao ha serie temporal
+2026-10-02,T03,descarga manual,FT-101,diminuiu,qualitativo,relato da operadora,nao ha serie temporal
+2026-10-02,T04,start solto,PB_START_101,0,Bool,captura de tela,NO
+2026-10-02,T04,start pressionado,PB_START_101,1,Bool,captura de tela,NO
+2026-10-02,T04,reset solto,PB_RESET_101,0,Bool,relato da operadora,NO
+2026-10-02,T04,reset pressionado,PB_RESET_101,1,Bool,relato da operadora,NO
+2026-10-02,T04,stop solto,PB_STOP_101,1,Bool,relato da operadora,NC
+2026-10-02,T04,stop pressionado,PB_STOP_101,0,Bool,relato da operadora,NC

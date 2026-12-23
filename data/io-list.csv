@@ -1,0 +1,12 @@
+ref,tag,factory_io_original,descricao,classe,datatype,faixa_bruta,unidade_engenharia,estado_observacao,modbus_endereco
+AI-01,LT-101,Level meter,Transmissor de nivel,AI,Float,0-10 V,0-3 m e 0-100%,observado,pendente
+AI-02,FT-101,Flow meter,Transmissor de vazao,AI,Float,0-10 V,0-0.3543 m3/s,observado,pendente
+AI-03,SP_LEVEL_101,Setpoint,Ajuste de setpoint,AI,Float,a confirmar,porcentagem proposta,tag visivel teste pendente,pendente
+AO-01,LCV-101,Fill valve,Valvula de entrada,AO,Float,0-10 V,0-100 porcento abertura,teste manual,pendente
+AO-02,FCV-101,Discharge valve,Valvula de descarga,AO,Float,0-10 V,0-100 porcento abertura,teste manual,pendente
+DI-01,PB_START_101,Start,Botao de partida,DI,Bool,0 ou 1,NO,testado,pendente
+DI-02,PB_STOP_101,Stop,Botao de parada,DI,Bool,0 ou 1,NC,testado,pendente
+DI-03,PB_RESET_101,Reset,Botao de reset,DI,Bool,0 ou 1,NO,testado,pendente
+DO-01,HL_RUN_101,Start light,Sinalizacao de RUN,DO,Bool,0 ou 1,ON OFF,tag visivel sem CLP,pendente
+DO-02,HL_STOP_101,Stop light,Sinalizacao de parada,DO,Bool,0 ou 1,ON OFF,tag visivel sem CLP,pendente
+DO-03,HL_RESET_101,Reset light,Sinalizacao de reset,DO,Bool,0 ou 1,ON OFF,tag visivel sem CLP,pendente

@@ -1,0 +1,7 @@
+flowchart TD
+    IN["Alimentação de líquido"] --> LCV["LCV-101 · Válvula de entrada"]
+    LCV --> T["T-101 · Tanque"]
+    T --- LT["LT-101 · Transmissor de nível"]
+    T --> FCV["FCV-101 · Válvula de descarga"]
+    FCV --> FT["FT-101 · Transmissor de vazão"]
+    FT --> OUT["Descarga"]
