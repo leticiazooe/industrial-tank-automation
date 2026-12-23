@@ -1,0 +1,310 @@
+[
+  {
+    "id": "tankvirtual01",
+    "type": "tab",
+    "label": "Tanque Industrial | Telemetria",
+    "disabled": false,
+    "info": "Bancada virtual. Integração HTTP de leitura; não controla equipamentos."
+  },
+  {
+    "id": "poll",
+    "type": "inject",
+    "z": "tankvirtual01",
+    "name": "Ler a cada 2 s",
+    "x": 130,
+    "y": 100,
+    "wires": [
+      [
+        "read"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date"
+  },
+  {
+    "id": "read",
+    "type": "http request",
+    "z": "tankvirtual01",
+    "name": "API HMI /status",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "collect"
+      ]
+    ],
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:8000/api/status",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": []
+  },
+  {
+    "id": "collect",
+    "type": "function",
+    "z": "tankvirtual01",
+    "name": "Validar e resumir",
+    "x": 580,
+    "y": 100,
+    "wires": [
+      [
+        "telemetry"
+      ],
+      [
+        "alarmdebug"
+      ]
+    ],
+    "func": "const p = msg.payload;\nif (msg.statusCode !== 200 || !p || typeof p.nivel_pct !== \"number\" || !p.timestamp_utc) {\n    node.status({fill:\"red\",shape:\"ring\",text:\"telemetria indisponível\"});\n    flow.set(\"tank_monitor\", null);\n    return null;\n}\nconst stamp = Date.parse(p.timestamp_utc);\nif (!Number.isFinite(stamp) || Date.now()-stamp>15000) {\n    flow.set(\"tank_monitor\",null);\n    node.status({fill:\"red\",shape:\"ring\",text:\"telemetria antiga\"});\n    return null;\n}\nconst alarmes = [\"alarme_baixo\",\"alarme_alto\",\"alto_alto\",\"falha_sensor\",\"bloqueio\",\"emergencia\"].filter(key=>p[key]===true);\nconst resumo = {recebido_utc:new Date().toISOString(), origem:\"simulacao-local\",\n    tanque_id:p.tanque_id, medicao:p, alarmes_ativos:alarmes,\n    estado:p.bloqueio?\"BLOQUEADO\":p.operacao?\"OPERACAO\":\"PARADO\"};\nconst prev=flow.get(\"tank_monitor\");\nflow.set(\"tank_monitor\",resumo);\nnode.status({fill:alarmes.length?\"yellow\":\"green\",shape:\"dot\",text:p.nivel_pct.toFixed(1)+\"% | \"+resumo.estado});\nconst evento=(!prev || JSON.stringify(prev.alarmes_ativos)!==JSON.stringify(alarmes)) ?\n    {payload:{timestamp_utc:resumo.recebido_utc, antes:prev?prev.alarmes_ativos:[], agora:alarmes}} : null;\nreturn [{payload:resumo},evento];",
+    "outputs": 2,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "telemetry",
+    "type": "debug",
+    "z": "tankvirtual01",
+    "name": "Telemetria atual",
+    "x": 820,
+    "y": 75,
+    "wires": [],
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "alarmdebug",
+    "type": "debug",
+    "z": "tankvirtual01",
+    "name": "Mudança de alarmes",
+    "x": 820,
+    "y": 125,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "errorcatch",
+    "type": "catch",
+    "z": "tankvirtual01",
+    "name": "Erro de comunicação",
+    "x": 140,
+    "y": 200,
+    "wires": [
+      [
+        "errorfn"
+      ]
+    ],
+    "scope": [
+      "read"
+    ],
+    "uncaught": false
+  },
+  {
+    "id": "errorfn",
+    "type": "function",
+    "z": "tankvirtual01",
+    "name": "Invalidar cache",
+    "x": 360,
+    "y": 200,
+    "wires": [
+      [
+        "errdebug"
+      ]
+    ],
+    "func": "flow.set(\"tank_monitor\",null);\nnode.status({fill:\"red\",shape:\"ring\",text:\"API indisponível\"});\nmsg.payload={erro:\"Falha ao consultar API local\",timestamp_utc:new Date().toISOString()};\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "errdebug",
+    "type": "debug",
+    "z": "tankvirtual01",
+    "name": "Falhas da fonte",
+    "x": 590,
+    "y": 200,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "httpin",
+    "type": "http in",
+    "z": "tankvirtual01",
+    "name": "GET /tanque/monitoramento",
+    "x": 150,
+    "y": 320,
+    "wires": [
+      [
+        "serve"
+      ]
+    ],
+    "url": "/tanque/monitoramento",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "serve",
+    "type": "function",
+    "z": "tankvirtual01",
+    "name": "Snapshot ou 503",
+    "x": 420,
+    "y": 320,
+    "wires": [
+      [
+        "response"
+      ]
+    ],
+    "func": "const snapshot = flow.get(\"tank_monitor\");\nconst stale = !snapshot || Date.now()-Date.parse(snapshot.recebido_utc)>6000;\nmsg.statusCode = stale ? 503 : 200;\nmsg.headers = {\"Content-Type\":\"application/json; charset=utf-8\",\"Cache-Control\":\"no-store\"};\nmsg.payload = stale ? {erro:\"Telemetria indisponível ou desatualizada\"} : snapshot;\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "response",
+    "type": "http response",
+    "z": "tankvirtual01",
+    "name": "Resposta JSON",
+    "x": 670,
+    "y": 320,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  },
+  {
+    "id": "histin",
+    "type": "http in",
+    "z": "tankvirtual01",
+    "name": "GET /tanque/historico",
+    "x": 150,
+    "y": 400,
+    "wires": [
+      [
+        "histreq"
+      ]
+    ],
+    "url": "/tanque/historico",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "histreq",
+    "type": "http request",
+    "z": "tankvirtual01",
+    "name": "Últimas 180 leituras",
+    "x": 420,
+    "y": 400,
+    "wires": [
+      [
+        "histfn"
+      ]
+    ],
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:8000/api/historico?limit=180",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": []
+  },
+  {
+    "id": "histfn",
+    "type": "function",
+    "z": "tankvirtual01",
+    "name": "Histórico ou 503",
+    "x": 650,
+    "y": 400,
+    "wires": [
+      [
+        "response"
+      ]
+    ],
+    "func": "if (msg.statusCode!==200 || !Array.isArray(msg.payload)) {msg.statusCode=503;msg.payload={erro:\"Histórico indisponível\"};} msg.headers={\"Content-Type\":\"application/json; charset=utf-8\",\"Cache-Control\":\"no-store\"}; return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "histcatch",
+    "type": "catch",
+    "z": "tankvirtual01",
+    "name": "Falha no histórico",
+    "x": 150,
+    "y": 480,
+    "wires": [
+      [
+        "histfail"
+      ]
+    ],
+    "scope": [
+      "histreq"
+    ],
+    "uncaught": false
+  },
+  {
+    "id": "histfail",
+    "type": "function",
+    "z": "tankvirtual01",
+    "name": "Resposta de falha",
+    "x": 420,
+    "y": 480,
+    "wires": [
+      [
+        "response"
+      ]
+    ],
+    "func": "msg.statusCode=503; msg.headers={\"Content-Type\":\"application/json; charset=utf-8\"}; msg.payload={erro:\"Histórico indisponível\"}; return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  }
+]

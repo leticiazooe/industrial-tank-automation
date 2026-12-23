@@ -24,6 +24,14 @@
 - Planejamento V1–V7 registrado, sem declarar uma release funcional.
 - Referências oficiais do Factory I/O revisitadas para faixas e integração proposta.
 
+## 23/12/2026 — recuperação e reconstrução independente
+
+- Os arquivos originais apagados não foram localizados. Reconstrução V1: lógica ST de referência, mapa de sinais, simulador Python e 121 registros de exemplo.
+- Reconstrução V2: HMI, dashboard, API HTTP local, SQLite, eventos, exportação CSV e fluxo Node-RED de leitura.
+- Os 26 arquivos foram preparados para versionamento direto em [reconstrucao-v2/](../reconstrucao-v2/README.md), preservando a fase original.
+- Foram reexecutados 21 testes Python e verificações JavaScript com sucesso. [Resultados do desenvolvimento V2](../reconstrucao-v2/08-validacao/Resultado-v2.txt) e [checklist](../reconstrucao-v2/08-validacao/Checklist.md).
+- Não houve compilação ST no CODESYS, deploy de Node-RED, conexão OPC UA/Modbus nem validação em navegador completo. A telemetria da reconstrução é sintética.
+
 ## Critério para entradas futuras
 
 Cada registro deve indicar:
@@ -33,4 +41,4 @@ Cada registro deve indicar:
 - evidência (arquivo, captura, vídeo, commit);
 - resultado observado e pendências.
 
-Não existe, até aqui, histórico de dados instrumentais coletados automaticamente.
+Não existe, até aqui, histórico de dados instrumentais coletados automaticamente da cena Factory I/O. O histórico SQLite da reconstrução contém exclusivamente dados do modelo Python.

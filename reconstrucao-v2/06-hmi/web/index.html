@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TQ-01 | Supervisão industrial</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="header">
+  <div class="brand"><span class="brandmark">TQ</span><div><strong>Tanque industrial</strong><span>Controle e monitoramento virtual</span></div></div>
+  <div class="header-status"><span id="connection" class="indicator offline">Conectando</span><span id="clock" class="clock">—</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <nav aria-label="Módulos"><button class="nav active" data-page="hmi">Supervisão HMI</button><button class="nav" data-page="dashboard">Monitoramento</button><button class="nav" data-page="events">Eventos e alarmes</button></nav>
+  <div class="side-note"><b>Ambiente virtual</b><p>Simulação acadêmica.<br>Sem conexão com máquinas.</p></div>
+</aside>
+<main>
+  <div class="heading"><div><p class="tag">TQ-01 / Planta virtual</p><h1 id="pagetitle">Supervisão do processo</h1></div><span id="plant-state" class="state">Parado</span></div>
+  <div id="notice" role="status" hidden></div>
+  <div id="metrics" class="metrics">
+    <article><span>Nível do tanque</span><strong id="metric-level">—<small>%</small></strong><p id="level-foot">Faixa operacional virtual</p></article>
+    <article><span>Setpoint efetivo</span><strong id="metric-setpoint">—<small>%</small></strong><p>Referência de controle</p></article>
+    <article><span>Vazão líquida</span><strong id="metric-flow">—</strong><p>% da capacidade / s</p></article>
+    <article><span>Alarmes ativos</span><strong id="metric-alarms">—</strong><p id="alarm-summary">Aguardando telemetria</p></article>
+  </div>
+  <section id="hmi" class="page">
+    <div class="process-grid">
+      <article class="panel process">
+        <div class="panel-head"><div><h2>Sinótico do tanque</h2><p>Enchimento e descarga</p></div><span id="mode-label" class="pill">AUTO</span></div>
+        <div class="diagram" aria-label="Diagrama de processo virtual de tanque">
+          <div class="inlet pipe"><div class="pipe-line"></div><span id="inlet-label">ENTRADA · Fechada</span><i class="valve" id="v-in"></i></div>
+          <div class="pump" id="pump"><span class="impeller">✣</span><strong>B01</strong><small id="pump-state">Desligada</small></div>
+          <div class="tank-shell"><div class="tank"><div id="liquid" class="liquid"></div><div id="setpoint-line" class="setpoint-line"></div><div class="level-text"><strong id="tank-level">—</strong><small>NÍVEL</small></div></div>
+            <div class="scale"><span>100%</span><span>75</span><span>50</span><span>25</span><span>0</span></div><div class="tank-base"></div>
+          </div>
+          <div class="outlet pipe"><div class="pipe-line"></div><i class="valve" id="v-out"></i><span id="outlet-label">SAÍDA · Fechada</span></div>
+        </div>
+        <div class="legend"><span><i class="dot teal"></i> Atuador ativo</span><span><i class="dot gray"></i> Inativo</span><span><i class="dash"></i> Setpoint</span></div>
+      </article>
+      <article class="panel controls">
+        <div class="panel-head"><div><h2>Comandos do operador</h2><p>Aplicados apenas ao simulador</p></div></div>
+        <div class="command-bar"><button class="primary" data-action="start">Iniciar</button><button class="stop" data-action="stop">Parar</button><button data-action="reset">Reset</button></div>
+        <label>Modo de operação</label>
+        <div class="segmented"><button data-mode="AUTO" id="auto" class="selected">Automático</button><button data-mode="MANUAL" id="manual">Manual</button></div>
+        <form id="sp-form"><label for="setpoint">Setpoint (15–80%)</label><div class="input-row"><input type="number" id="setpoint" min="15" max="80" value="60" required step="1"><button type="submit">Aplicar</button></div></form>
+        <label>Operação manual</label><div class="manual-controls"><button data-manual="entrada">Encher</button><button data-manual="saida">Drenar</button><button data-manual="fechar">Fechar</button></div>
+        <details><summary>Injeção de falhas simuladas</summary><div class="test-grid"><button id="emergency">Ativar emergência</button><button id="sensor">Simular falha do sinal</button></div><form id="level-form"><label for="testlevel">Forçar nível de teste (0–100%)</label><div class="input-row"><input type="number" id="testlevel" min="0" max="100" value="96" required><button>Aplicar</button></div></form></details>
+      </article>
+    </div>
+    <article class="panel alarm-card"><div class="panel-head"><h2>Condições do processo</h2><p>Limites da simulação</p></div><div id="alarm-list" class="alarm-list"></div></article>
+  </section>
+  <section id="dashboard" class="page" hidden>
+    <article class="panel"><div class="panel-head"><div><h2>Tendência de nível</h2><p>Histórico persistido · nível e setpoint (%)</p></div><select id="range" aria-label="Quantidade de amostras"><option value="60">60 amostras</option><option value="180" selected>180 amostras</option><option value="600">600 amostras</option></select></div><canvas id="chart" height="280" aria-label="Gráfico histórico de nível e setpoint"></canvas><div class="legend"><span><i class="dot teal"></i> Nível</span><span><i class="dash"></i> Setpoint</span></div></article>
+    <div class="stats-grid"><article class="panel stat"><p>Nível médio</p><strong id="avg">—</strong></article><article class="panel stat"><p>Nível mínimo / máximo</p><strong id="minmax">—</strong></article><article class="panel stat"><p>Amostras no histórico</p><strong id="count">—</strong></article></div>
+    <article class="panel"><div class="panel-head"><div><h2>Últimas leituras</h2><p>Amostras reais do simulador, não de equipamento físico</p></div><a id="export" class="button" href="/api/export.csv?limit=180" download="telemetria.csv">Exportar CSV</a></div><div class="tablewrap"><table><thead><tr><th>Horário local</th><th>Nível (%)</th><th>Setpoint (%)</th><th>Vazão</th><th>Modo</th><th>Estado</th></tr></thead><tbody id="history"></tbody></table></div></article>
+  </section>
+  <section id="events" class="page" hidden>
+    <article class="panel"><div class="panel-head"><div><h2>Registro de eventos</h2><p>Alarmes, normalizações, comandos e sessões</p></div><select id="eventfilter" aria-label="Filtrar eventos"><option value="all">Todos</option><option value="alarme">Alarmes</option><option value="normalizacao">Normalizações</option><option value="comando">Comandos</option><option value="sistema">Sistema</option></select></div><div class="tablewrap"><table><thead><tr><th>Horário local</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody id="event-rows"></tbody></table></div></article>
+  </section>
+  <footer>Protótipo educacional · Letícia Silva · Dados de uma planta simulada</footer>
+</main></div><script src="/app.js"></script>
+</body></html>

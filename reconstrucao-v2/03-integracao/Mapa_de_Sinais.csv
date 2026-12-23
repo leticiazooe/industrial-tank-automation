@@ -1,0 +1,22 @@
+tag;tipo;direcao_relativa_clp;unidade;descricao
+START;BOOL;entrada;-;Partida por borda
+STOP;BOOL;entrada;-;Parada prioritária
+RESET;BOOL;entrada;-;Restauração do bloqueio quando permitido
+AUTO;BOOL;entrada;-;TRUE automático / FALSE manual
+EMERGENCIA;BOOL;entrada;-;Emergência simulada
+SINAL_VALIDO;BOOL;entrada;-;Qualidade do sinal do nível
+NIVEL_TANQUE;REAL;entrada;%;Nível medido e normalizado
+VAZAO;REAL;entrada;a confirmar;Vazão medida
+SETPOINT_NIVEL;REAL;entrada;%;Setpoint solicitado
+CMD_ENTRADA_MANUAL;BOOL;entrada;-;Comando virtual de enchimento
+CMD_SAIDA_MANUAL;BOOL;entrada;-;Comando virtual de descarga
+SETPOINT_EFETIVO;REAL;interno;%;Setpoint limitado
+VALVULA_ENTRADA;BOOL;saida;-;Válvula virtual de entrada
+VALVULA_SAIDA;BOOL;saida;-;Válvula virtual de saída
+BOMBA;BOOL;saida;-;Bomba virtual de entrada
+OPERACAO;BOOL;interno;-;Estado em operação
+BLOQUEIO;BOOL;interno;-;Bloqueio memorizado
+ALARME_NIVEL_BAIXO;BOOL;interno;-;Nível abaixo ou igual a 10%
+ALARME_NIVEL_ALTO;BOOL;interno;-;Nível acima ou igual a 85%
+HH_NIVEL_CRITICO;BOOL;interno;-;Nível acima ou igual a 95%
+FALHA_SENSOR;BOOL;interno;-;Sinal de nível inválido

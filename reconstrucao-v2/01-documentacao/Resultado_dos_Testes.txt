@@ -1,0 +1,17 @@
+test_alto_alto_e_reset (test_simulador.TesteTanque.test_alto_alto_e_reset) ... ok
+test_drenagem (test_simulador.TesteTanque.test_drenagem) ... ok
+test_emergencia_memorizada (test_simulador.TesteTanque.test_emergencia_memorizada) ... ok
+test_enchimento_e_bomba (test_simulador.TesteTanque.test_enchimento_e_bomba) ... ok
+test_faixa_morta (test_simulador.TesteTanque.test_faixa_morta) ... ok
+test_manual_conflitante (test_simulador.TesteTanque.test_manual_conflitante) ... ok
+test_manual_limites (test_simulador.TesteTanque.test_manual_limites) ... ok
+test_parado_inicial (test_simulador.TesteTanque.test_parado_inicial) ... ok
+test_setpoint_limitado (test_simulador.TesteTanque.test_setpoint_limitado) ... ok
+test_sinal_invalido (test_simulador.TesteTanque.test_sinal_invalido) ... ok
+test_stop_prioritario (test_simulador.TesteTanque.test_stop_prioritario) ... ok
+test_telemetria (test_simulador.TesteTanque.test_telemetria) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK

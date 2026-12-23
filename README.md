@@ -2,7 +2,31 @@
 
 **Projeto de portfólio em Engenharia de Controle e Automação** — simulação de um tanque industrial, instrumentação, controle de nível e vazão, programação de CLP e evolução planejada para supervisão e análise de dados.
 
-> **Estado real:** experimentação manual da cena **Level Control** no Factory I/O e identificação das tags concluídas. **Integração com CODESYS, programa Ladder, Modbus TCP, PID, banco de dados e dashboards ainda não implementados.** Esta documentação diferencia *observado*, *definido* e *planejado*.
+> **Estado em 23/12/2026:** experimentação manual do Factory I/O e identificação de tags documentadas. Uma reconstrução independente em Python adiciona HMI, dashboard, API e SQLite com dados sintéticos. **CODESYS nativo, Ladder, Modbus TCP, OPC UA, PID e integração ao Factory I/O continuam sem validação.** Esta documentação diferencia *observado*, *reconstruído* e *planejado*.
+
+## Reconstrução V2 — execução local
+
+Acesse [reconstrucao-v2/README.md](reconstrucao-v2/README.md) para instruções completas. O código está versionado diretamente neste repositório, sem ZIP.
+
+```sh
+cd reconstrucao-v2
+python 06-hmi/server.py
+```
+
+Abra http://127.0.0.1:8000. No Windows, pode executar [Iniciar-HMI.bat](reconstrucao-v2/Iniciar-HMI.bat). Python 3.10+; sem bibliotecas externas para a HMI.
+
+| Componente | Arquivo/pasta | Validação |
+| --- | --- | --- |
+| Controlador virtual Python | [04-simulacao](reconstrucao-v2/04-simulacao/) | 12 testes unitários aprovados |
+| Supervisão HMI, dashboard e API | [06-hmi](reconstrucao-v2/06-hmi/) | API HTTP e persistência testadas; navegador completo pendente |
+| Histórico sintético | [05-dados](reconstrucao-v2/05-dados/) | 121 registros sintéticos; SQLite gerado na execução local |
+| Node-RED | [07-node-red/flow-tanque.json](reconstrucao-v2/07-node-red/flow-tanque.json) | JSON, conexões e funções validados; deploy pendente |
+| Structured Text (referência) | [02-codesys](reconstrucao-v2/02-codesys/) | Textos de referência, não compilados |
+| Evidências e testes | [08-validacao](reconstrucao-v2/08-validacao/) | 21 testes Python/DOM e validações JavaScript aprovados |
+
+A reconstrução preserva os caminhos e documentos dos experimentos de outubro. Ela usa o identificador TQ-01, nível percentual, comandos booleanos, bomba virtual e HTTP local; **não substitui a nomenclatura T-101, sinais analógicos 0–10 V ou a arquitetura Modbus TCP do roteiro original**. A proposta OPC UA dentro da reconstrução é alternativa futura, não comunicação já estabelecida. Não utilizar com equipamentos físicos.
+
+## Fase original: Factory I/O e CODESYS
 
 ## Objetivo
 
@@ -59,9 +83,9 @@ Veja a [lista CSV](data/io-list.csv) e a [especificação de instrumentação](d
 - Botões **Start** e **Reset** apresentam comportamento momentâneo NO; **Stop** apresenta comportamento NC, conforme teste visual.
 - A presença de `FORCED` e indicadores de injeção de falha mostrou a necessidade de liberar esses estados antes de integrar o CLP.
 
-Os resultados estão detalhados em [testes manuais](docs/04-testes-manuais.md). **Não existem ainda relatórios de ensaio automatizado, medições de desempenho ou código de CLP validado.**
+Os resultados estão detalhados em [testes manuais](docs/04-testes-manuais.md). **Não existem ainda medições de desempenho ou código de CLP validado nessa fase.** Os ensaios automatizados da reconstrução Python são independentes das observações em Factory I/O.
 
-## Evolução planejada
+## Evolução planejada da integração Factory I/O–CODESYS
 
 | Etapa | Escopo | Estado |
 | --- | --- | --- |
@@ -110,4 +134,4 @@ A cena modificada (`.factoryio`) e o projeto nativo CODESYS **ainda não foram a
 
 **Letícia Silva** · Projeto de aprendizado e portfólio em Engenharia de Controle e Automação.
 
-Documentação inicial consolidada em **22/12/2026** a partir de experimentos registrados em **02/10/2026**. O repositório não contém uma implantação industrial real, lógica de segurança certificada nem resultados de produção. A licença de uso/reutilização do conteúdo **ainda não foi definida**.
+Documentação inicial consolidada em **22/12/2026** a partir de experimentos registrados em **02/10/2026**. Reconstruções V1 e V2 desenvolvidas em **23/12/2026**, sem recuperação dos bytes dos originais apagados. O repositório não contém uma implantação industrial real, lógica de segurança certificada nem resultados de produção. A licença de uso/reutilização do conteúdo **ainda não foi definida**.

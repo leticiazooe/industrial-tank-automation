@@ -22,3 +22,10 @@ desktop.ini
 # NOTA:
 # Nao ignorar arquivos .factoryio, .project, .projectarchive ou exportacoes
 # tecnicas intencionais: eles serao artefatos centrais do portfolio.
+
+# Cache e telemetria de execucao local da reconstrução Python
+__pycache__/
+*.py[cod]
+/reconstrucao-v2/06-hmi/dados/
+*.sqlite-wal
+*.sqlite-shm

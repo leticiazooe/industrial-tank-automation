@@ -1,5 +1,9 @@
 # Reprodução da fase atual e transferência de continuidade
 
+## Reconstrução independente
+
+Para executar a HMI e o dashboard em Python criados em 23/12/2026, veja [instruções da V2](../reconstrucao-v2/README.md). Esta página continua descrevendo a reprodução da cena Factory I/O e a integração CODESYS original, não a bancada Python.
+
 ## O que está pronto
 
 - Cena padrão **Level Control** inspecionada em Factory I/O.

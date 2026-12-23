@@ -1,5 +1,9 @@
 # Arquitetura e limites de implementação
 
+## Escopos distintos
+
+Esta página descreve a arquitetura original Factory I/O–CODESYS (T-101, sinais 0–10 V, Modbus TCP previsto). A [reconstrução V2](../reconstrucao-v2/06-hmi/README.md) é uma bancada Python em HTTP local com TQ-01, comandos booleanos, bomba virtual e dados sintéticos. Não altera o roteiro original ou adiciona uma comunicação industrial validada.
+
 ## Física do processo (vista funcional)
 
 ```mermaid

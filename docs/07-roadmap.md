@@ -1,6 +1,6 @@
 # Roadmap — evolução por versões
 
-Este roadmap é uma **proposta de execução**, não uma lista de entregas concluídas.
+Este roadmap é uma **proposta de execução da integração Factory I/O–CODESYS**, não uma lista de entregas concluídas. Em 23/12/2026 foi desenvolvida a [reconstrução V2](../reconstrucao-v2/README.md), bancada independente em Python com HMI, alarmes, SQLite e dashboard. Ela demonstra conceitos das etapas planejadas, mas não comprova integração, Ladder, PID ou dados da cena.
 
 | Marco | Conteúdo planejado | Evidência necessária | Status |
 | --- | --- | --- | --- |
