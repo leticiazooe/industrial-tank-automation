@@ -1,0 +1,24 @@
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.tmp
+*.temp
+*.bak
+*.log
+
+# Arquivos de ambiente/segredos (se vierem a existir)
+.env
+.env.*
+!.env.example
+
+# Exportacoes locais temporarias
+*.autosave
+*.swp
+*.swo
+
+# NOTA:
+# Nao ignorar arquivos .factoryio, .project, .projectarchive ou exportacoes
+# tecnicas intencionais: eles serao artefatos centrais do portfolio.

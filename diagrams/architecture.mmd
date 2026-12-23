@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph FactoryIO["Factory I/O — em utilização manual"]
+      S["Sensor tags / painel"] 
+      A["Actuator tags"]
+    end
+    subgraph CODESYS["CODESYS — selecionado, não conectado"]
+      LD["Ladder + M_RUN"]
+    end
+    S -. "Modbus TCP planejado" .-> LD
+    LD -. "Modbus TCP planejado" .-> A
+    LD -. "evolução futura" .-> HMI["HMI / supervisão"]
+    HMI -. "evolução futura" .-> DB["Banco de dados"]
+    DB -. "evolução futura" .-> KPI["Grafana / Power BI"]
